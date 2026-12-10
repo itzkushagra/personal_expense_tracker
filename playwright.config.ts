@@ -20,6 +20,8 @@ const themes = ["light", "dark"] as const;
 
 export default defineConfig({
   testDir: "./e2e",
+  // The layout preview has its own config (playwright.layout.config.ts).
+  testIgnore: /layout\.spec\.ts/,
   outputDir: "./test-results",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,

@@ -42,7 +42,7 @@ describe("signing up", () => {
   it("asks you to confirm your email when Supabase requires it, instead of bouncing to sign in", async () => {
     auth.signUp.mockResolvedValue({ data: { session: null }, error: null });
     render(<SignupForm />);
-    type("Name", "Divya");
+    type("Name", "Asha");
     type("Email", "new@example.com");
     type("Password", "a good password");
     submit("Create account");
@@ -53,7 +53,7 @@ describe("signing up", () => {
 
   it("refuses a short password before calling Supabase", async () => {
     render(<SignupForm />);
-    type("Name", "Divya");
+    type("Name", "Asha");
     type("Email", "new@example.com");
     type("Password", "short");
     fireEvent.submit(screen.getByRole("button", { name: "Create account" }).closest("form")!);

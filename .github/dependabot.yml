@@ -1,6 +1,6 @@
 # Weekly dependency check. GitHub opens a pull request when a package has an
 # update, and immediately (outside this schedule) for any security advisory.
-# Netlify builds each pull request, so a broken update never reaches the live
+# Vercel builds each pull request, so a broken update never reaches the live
 # site unless it's merged.
 version: 2
 updates:

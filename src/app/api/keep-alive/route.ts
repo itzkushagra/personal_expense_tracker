@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
-// Called daily by the Netlify scheduled function so the free Supabase project
+// Called daily by the Vercel cron job in vercel.json so the free Supabase project
 // doesn't pause after a week without activity.
 //
 // It used the service role key (which bypasses row-level security) and

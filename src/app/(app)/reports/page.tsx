@@ -196,7 +196,7 @@ export default function ReportsPage() {
       </div>
 
       {/* Summary Cards */}
-      <div className="grid gap-4 sm:grid-cols-4">
+      <div className="stat-grid grid gap-4 sm:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
@@ -357,7 +357,7 @@ export default function ReportsPage() {
           <CardTitle className="text-base">{now.getFullYear()} Summary</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="stat-grid grid gap-4 sm:grid-cols-3">
             {(() => {
               const yearExpenses = expenses.filter((e) => new Date(e.date).getFullYear() === now.getFullYear());
               const yearTotal = yearExpenses.reduce((s, e) => s + outOfPocket(e), 0);

@@ -167,3 +167,27 @@
   color: var(--foreground) !important;
 }
 
+
+/*
+ * Summary-card grids (dashboard): two cards per row on phones instead of one, with a little
+ * less padding and slightly smaller amounts so they still fit. Unlayered, so it beats the
+ * card's own spacing utility; from 640px the grid's normal columns apply.
+ */
+@media (max-width: 639.98px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .stat-grid [data-slot="card"] {
+    --card-spacing: 0.75rem;
+  }
+  /* An odd card out at the end spans both columns instead of leaving a gap. */
+  .stat-grid > :last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+  .stat-grid .text-2xl,
+  .stat-grid .text-xl {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+}

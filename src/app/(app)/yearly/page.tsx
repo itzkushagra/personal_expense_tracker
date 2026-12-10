@@ -284,7 +284,7 @@ export default function YearlyPage() {
       ) : (
         <>
           {/* KPIs */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+          <div className="stat-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {[
               { title: "Earned", value: formatCurrency(earned), icon: Wallet, tone: "text-green-600",
                 sub: pendingIncome > 0 ? <span className="text-xs text-yellow-600">{formatCurrency(pendingIncome)} not received yet</span> : <Change value={pctChange(earned, prevEarned)} goodWhenUp /> },
@@ -483,11 +483,12 @@ export default function YearlyPage() {
                 {frequent.length > 0 && (
                   <div className="flex items-start gap-3 rounded-lg border p-3">
                     <Repeat className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
-                    <div className="space-y-1">
+                    <div className="min-w-0 space-y-1">
                       <p>Most frequent spends</p>
                       <div className="flex flex-wrap gap-1.5">
                         {frequent.map((f) => (
-                          <Badge key={f.label} variant="secondary" className="text-xs">
+                          // Long descriptions wrap instead of running off the card on phones.
+                          <Badge key={f.label} variant="secondary" className="h-auto max-w-full whitespace-normal py-1 text-left text-xs">
                             {f.label} ×{f.count} · {formatCurrency(f.total)}
                           </Badge>
                         ))}

@@ -258,7 +258,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Money snapshot */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="stat-grid grid gap-4 sm:grid-cols-3">
         <Link href="/accounts">
           <Card className="h-full cursor-pointer bg-gradient-to-br from-primary/10 to-transparent transition-colors hover:bg-muted/50">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
@@ -314,7 +314,7 @@ export default function DashboardPage() {
       />
 
       {/* Income, rent, people & loans, reimbursements */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="stat-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Link href="/income">
           <Card className="cursor-pointer transition-colors hover:bg-muted/50">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
@@ -415,7 +415,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Quick Overview Row */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="stat-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Net Worth */}
         <Link href="/accounts">
           <Card className="cursor-pointer transition-colors hover:bg-muted/50">

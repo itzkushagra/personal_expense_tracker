@@ -153,7 +153,7 @@ export function Sidebar() {
     <>
       {/* Mobile toggle */}
       <button
-        className="fixed left-4 top-4 z-50 rounded-lg bg-background p-2 shadow-md md:hidden"
+        className="fixed left-4 top-4 z-50 rounded-lg bg-background p-2 shadow-md lg:hidden"
         onClick={() => setMobileOpen(!mobileOpen)}
         aria-label={mobileOpen ? "Close menu" : "Open menu"}
       >
@@ -163,7 +163,7 @@ export function Sidebar() {
       {/* Mobile overlay */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
@@ -171,7 +171,7 @@ export function Sidebar() {
       {/* Mobile sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r bg-background transition-transform duration-200 md:hidden",
+          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r bg-background transition-transform duration-200 lg:hidden",
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
@@ -179,7 +179,7 @@ export function Sidebar() {
       </aside>
 
       {/* Desktop sidebar */}
-      <aside className="hidden md:flex md:w-64 md:flex-col md:border-r md:bg-background">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:border-r lg:bg-background">
         {nav}
       </aside>
     </>
@@ -210,7 +210,7 @@ export function MobileTabBar({ children }: { children: React.ReactNode }) {
     </Link>
   );
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 flex items-end border-t bg-background/95 pb-[calc(env(safe-area-inset-bottom)+var(--badge-space,0px))] backdrop-blur md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 flex items-end border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
       {mobileTabs.slice(0, 2).map(tab)}
       <div className="-mt-6 flex flex-1 justify-center">{children}</div>
       {mobileTabs.slice(2).map(tab)}

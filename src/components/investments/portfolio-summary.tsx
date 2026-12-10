@@ -28,7 +28,7 @@ export function PortfolioSummaryCards({ summary }: { summary: PortfolioSummary }
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="stat-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((c) => (
           <Card key={c.title}>
             <CardHeader className="pb-2">

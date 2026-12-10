@@ -1,7 +1,19 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+/**
+ * Layout preview (`npm run test:layout`): pages open without signing in so they can be screenshot
+ * at phone and tablet sizes; the test answers every /api request with sample data, so nothing
+ * reaches Supabase. Only in development, and only when SPENDWISE_LAYOUT_PREVIEW=1 is set on the
+ * dev server: production builds (Vercel) always run with NODE_ENV=production.
+ */
+export function layoutPreview(): boolean {
+  return process.env.NODE_ENV === "development" && process.env.SPENDWISE_LAYOUT_PREVIEW === "1";
+}
+
 export async function updateSession(request: NextRequest) {
+  if (layoutPreview()) return NextResponse.next({ request });
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(

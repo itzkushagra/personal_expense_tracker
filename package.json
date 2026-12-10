@@ -15,7 +15,8 @@
     "db:new": "supabase migration new",
     "db:push:dry": "supabase db push --dry-run --remote",
     "db:push": "supabase db push --remote",
-    "test:e2e:login": "playwright test -c playwright.login.config.ts --headed"
+    "test:e2e:login": "playwright test -c playwright.login.config.ts --headed",
+    "test:layout": "playwright test -c playwright.layout.config.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
